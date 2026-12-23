@@ -17,3 +17,15 @@ allow = [
 # This crate and workspace-hack are publish = false, so they need no license.
 [licenses.private]
 ignore = true
+
+[advisories]
+ignore = [
+    { id = "RUSTSEC-2026-0543", reason = "transitive chrono unmaintained via schemars/rmcp; no safe upgrade available" },
+]
+
+[bans]
+multiple-versions = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
